@@ -72,3 +72,5 @@
 <script>(function(){function onlyLogin(){var s=document.getElementById("setupPanel");if(s)s.remove();var l=document.getElementById("loginPanel");if(l){l.classList.remove("hidden");l.style.display="block"}}onlyLogin();setTimeout(onlyLogin,500);setTimeout(onlyLogin,1500)})();</script>
 
 <script>(function(){function fix(){document.querySelectorAll("input[type=date]").forEach(function(d){if(d.dataset.pickerFixed)return;d.dataset.pickerFixed="1";d.addEventListener("click",function(ev){ev.stopPropagation();if(this.showPicker)try{this.showPicker()}catch(e){}});d.addEventListener("focus",function(){if(this.showPicker)try{this.showPicker()}catch(e){}})})}fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})})();</script>
+
+<script>(function(){function rename(){var b=document.getElementById("dropFilesBtn");if(b){var s=b.querySelector("span");if(s)s.textContent="FILES"}}rename();setTimeout(rename,500);setTimeout(rename,1500)})();</script>
