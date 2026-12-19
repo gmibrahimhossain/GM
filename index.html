@@ -58,3 +58,5 @@
 <script>(function(){const t=['মানি স্যুট মামলা','অর্থ ঋণ মামলা','অগ্রক্রয় বা প্রি-এম্পশন মামলা','বাটোয়ারা মামলা','ভাড়াটিয়া উচ্ছেদের মামলা','ভরণপোষণের মামলা','ভূমি জরিপ ট্রাইব্যুনালের মামলা','অর্থ জারি মামলা','৩০২ ধারার মামলা','পেনাল কোডের ৩০৭/৩২৫/৩২৬ ধারার মামলা','পেনাল কোডের ৩৭৯/৩৮০/৩৮১ ধারার মামলা','পেনাল কোডের ৪০৬/৪২০ ধারার মামলা','NI ACT এর মামলা','পেনাল কোডের ৪৬৫/৪৬৭/৪৭১ ধারার মামলা','ধর্ষণ মামলা','উচ্ছেদ মামলা','ভূমি অপরাধ প্রতিরোধ মামলা','নিষেধাজ্ঞার মামলা'];const e=document.getElementById('caseType');if(e){const s=document.createElement('select');s.id='caseType';s.innerHTML='<option value="">Select case type</option>'+t.map(x=>'<option>'+x+'</option>').join('');e.replaceWith(s)}})();</script>
 
 <script>(function(){const d=document.getElementById("caseDate");if(d){d.type="date";d.addEventListener("click",function(){if(this.showPicker)try{this.showPicker()}catch(e){}})}})();</script>
+
+<script>(function(){["caseDate","findCaseDate"].forEach(function(id){var d=document.getElementById(id);if(d){d.type="date";d.addEventListener("click",function(){if(this.showPicker)try{this.showPicker()}catch(e){}})}})})();</script>
