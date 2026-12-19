@@ -19,14 +19,13 @@
         <h2>Create Vault</h2><p class="muted">Create a strong password. You cannot recover your files if you forget it.</p>
         <input id="email" type="email" placeholder="Email address" autocomplete="email" />
         <input id="newPassword" type="password" placeholder="New password" autocomplete="new-password" />
-        <input id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" />
         <button id="createBtn" class="primary">Create Vault</button>
       </div>
       <div id="loginPanel" class="panel hidden">
-        <h2>Unlock Vault</h2><p class="muted">Enter your password to continue.</p>
+        <h2>Login</h2><p class="muted">Sign in with your email and password.</p>
         <input id="loginEmail" type="email" placeholder="Email address" autocomplete="email" />
         <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
-        <button id="loginBtn" class="primary">Unlock</button>
+        <button id="loginBtn" class="primary">LOGIN</button>
       </div>
       <p id="authMessage" class="message"></p>
     </section>
@@ -48,6 +47,6 @@
   <div id="caseModal" class="case-modal hidden"><div class="case-modal-card"><button id="closeCaseModal" class="case-modal-close">×</button><h2>CASE DETAILS</h2><div id="caseDetails"></div></div></div>
   <template id="fileTemplate"><article class="file-card"><div class="file-icon"></div><div class="file-info"><h3 class="file-name"></h3><p class="file-meta"></p></div><div class="file-actions"><button class="download" title="ডাউনলোড">↓</button><button class="delete" title="মুছে ফেলুন">×</button></div></article></template>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=login-20261219-1"></script>
 </body>
 </html>
