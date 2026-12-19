@@ -76,3 +76,5 @@
 <script>(function(){function rename(){var b=document.getElementById("dropFilesBtn");if(b){var s=b.querySelector("span");if(s)s.textContent="FILES"}}rename();setTimeout(rename,500);setTimeout(rename,1500)})();</script>
 
 <script>(function(){function wire(){var b=document.getElementById("dropFilesBtn"),f=document.getElementById("fileInput"),g=document.getElementById("fileGrid");if(b){var s=b.querySelector("span");if(s)s.textContent="FILES";b.onclick=function(){if(g)g.scrollIntoView({behavior:"smooth",block:"start"});if(f)f.click()}}}wire();setTimeout(wire,500);setTimeout(wire,1500)})();</script>
+
+<script>(function(){function fix(){var b=document.getElementById("dropFilesBtn"),c=document.querySelector(".app-content"),f=document.getElementById("fileGrid");if(!b)return;var s=b.querySelector("span");if(s)s.textContent="FILES";b.onclick=function(e){e.preventDefault();e.stopPropagation();if(c)c.scrollIntoView({behavior:"smooth",block:"start"});if(f){f.classList.remove("hidden");f.style.display="grid"}}}fix();setTimeout(fix,500);setTimeout(fix,1500)})();</script>
