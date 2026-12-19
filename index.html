@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GM</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="reminder.css" />
+  <link rel="stylesheet" href="case-diary.css" />
+</head>
+<body>
+  <main class="shell">
+    <section id="authView" class="card auth-card">
+      <div class="brand"><img class="profile-photo" src="gm-profile.webp" alt="GM" /><div><h1>GM</h1><p>Your files, your device</p></div></div>
+      <div id="setupPanel" class="panel hidden">
+        <h2>Create Vault</h2><p class="muted">Create a strong password. You cannot recover your files if you forget it.</p>
+        <input id="email" type="email" placeholder="Email address" autocomplete="email" />
+        <input id="newPassword" type="password" placeholder="New password" autocomplete="new-password" />
+        <input id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" />
+        <button id="createBtn" class="primary">Create Vault</button>
+      </div>
+      <div id="loginPanel" class="panel hidden">
+        <h2>Unlock Vault</h2><p class="muted">Enter your password to continue.</p>
+        <input id="loginEmail" type="email" placeholder="Email address" autocomplete="email" />
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
+        <button id="loginBtn" class="primary">Unlock</button>
+      </div>
+      <p id="authMessage" class="message"></p>
+    </section>
+
+    <section id="appView" class="hidden app-layout">
+      <aside id="sideNav" class="side-nav"><div class="side-title">GM</div><button class="nav-item active" data-target="filesSection">▣ <span>My Files</span></button><button class="nav-item" data-target="reminderSection">⏰ <span>Reminder</span></button><button class="nav-item" data-target="caseSection">📘 <span>CASE DIARY</span></button><button class="nav-item" data-target="findCaseSection">🔎 <span>FIND CASE</span></button><button class="nav-item" data-target="soundPanel">🔔 <span>Ringtone</span></button><div class="side-caption">Secure storage</div><button id="dropFilesBtn" class="nav-item">↥ <span>DROP FILES</span></button><button id="logoutBtn" class="nav-item logout-item">↪ <span>LOG OUT</span></button></aside>
+      <div class="app-content">
+      <header class="topbar"><div class="brand"><img class="profile-photo" src="gm-profile.webp" alt="GM" /><div><h1>GM</h1><p id="fileCount">0 files</p></div></div></header>
+      <div class="toolbar"><label class="upload primary"><input id="fileInput" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp,.txt" />＋ Add Files</label><input id="search" class="search" placeholder="Search files…" /><select id="filter"><option value="all">All file types</option><option value="pdf">PDF</option><option value="word">Word</option><option value="image">Images</option><option value="other">Other</option></select></div>
+      <section class="reminder-box"><div class="section-heading"><div><h2>⏰ Reminder</h2><p>Get notified at your selected date and time</p></div><button id="reminderMenuBtn" class="corner-menu" title="Reminder settings">⋮</button></div><div id="reminderMenu" class="reminder-menu hidden"><label>REPEAT<select id="reminderRepeat"><option value="once">ONCE</option><option value="daily">EVERY DAY</option><option value="custom">CUSTOM</option></select></label><label>SNOOZE<select id="reminderSnooze"><option value="0">OFF</option><option value="5">5 MINUTES</option><option value="10">10 MINUTES</option><option value="15">15 MINUTES</option></select></label><label>RINGTONE<select id="reminderTone"><option value="global">SELECTED RINGTONE</option><option value="0">TONE 01</option><option value="1">TONE 02</option><option value="2">TONE 03</option></select></label><label class="check-option"><input id="reminderVibration" type="checkbox" checked /> VIBRATION</label></div><div class="reminder-form"><input id="reminderText" placeholder="What should I remind you about?" /><input id="reminderDate" type="date" /><div class="time-confirm"><input id="reminderTime" type="time" /><button id="timeOk" type="button">OK</button></div><input id="reminderCustomDays" class="hidden" type="text" placeholder="CUSTOM DAYS: e.g. Mon, Wed, Fri" /><button id="addReminder" class="primary">SET REMINDER</button></div><div id="reminderList"></div></section>
+      <section id="soundPanel" class="sound-box hidden"><h2>🔔 Ringtone Selection</h2><p>Choose a sound for Reminder and CASE DIARY alerts.</p><div class="sound-controls"><select id="toneSelect"></select><button id="previewTone" class="primary">▶ Preview</button></div><label class="sound-toggle"><input id="soundEnabled" type="checkbox" checked /> Play sound for reminders</label></section>
+      <section class="case-box"><h2>📘 CASE DIARY</h2><p>Save case details and hearing dates</p><div class="case-form"><select id="caseDistrict"><option value="">Select district</option></select><select id="caseCourt"><option value="">আদালত নির্বাচন করুন</option></select><input id="caseParties" placeholder="Parties' names"/><input id="caseNumber" placeholder="Case number"/><input id="caseType" placeholder="Case type / year"/><input id="caseDate" type="date" lang="en-US"/><textarea id="caseNote" placeholder="Brief case note"></textarea><button id="addCase" class="primary">Save Case</button></div><input id="caseSearch" class="case-search" placeholder="Search cases..."/><div id="caseList"></div></section>
+      <section id="findCaseSection" class="case-box find-case-box"><h2>🔎 FIND CASE</h2><p>Choose a hearing date to see all cases scheduled for that date.</p><div class="find-date-row"><label for="findCaseDate">Select date</label><input id="findCaseDate" type="date" /></div><div id="findCaseResults"><p class="muted">Select a date to view cases.</p></div></section>
+      <section id="emptyState" class="empty hidden"><div>▤</div><h2>No files yet</h2><p>Click “Add Files” above to get started.</p></section>
+      <section id="fileGrid" class="grid"></section>
+      </div>
+    </section>
+  </main>
+  <div id="caseModal" class="case-modal hidden"><div class="case-modal-card"><button id="closeCaseModal" class="case-modal-close">×</button><h2>CASE DETAILS</h2><div id="caseDetails"></div></div></div>
+  <template id="fileTemplate"><article class="file-card"><div class="file-icon"></div><div class="file-info"><h3 class="file-name"></h3><p class="file-meta"></p></div><div class="file-actions"><button class="download" title="ডাউনলোড">↓</button><button class="delete" title="মুছে ফেলুন">×</button></div></article></template>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
