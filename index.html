@@ -68,3 +68,5 @@
 <script>(function(){function add(){var n=document.getElementById("sideNav");if(!n||document.getElementById("updateAppBtn"))return;var b=document.createElement("button");b.id="updateAppBtn";b.className="nav-item";b.innerHTML="↻ <span>UPDATE APP</span>";b.addEventListener("click",function(){window.location.href=window.location.pathname+"?update="+Date.now()});n.appendChild(b)}setTimeout(add,1000);setTimeout(add,3000)})();</script>
 
 <style>#setupPanel{display:none!important}#loginPanel{display:block!important}</style>
+
+<script>(function(){function onlyLogin(){var s=document.getElementById("setupPanel");if(s)s.remove();var l=document.getElementById("loginPanel");if(l){l.classList.remove("hidden");l.style.display="block"}}onlyLogin();setTimeout(onlyLogin,500);setTimeout(onlyLogin,1500)})();</script>
