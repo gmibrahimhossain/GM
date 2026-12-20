@@ -71,11 +71,10 @@ window.editCase=openCaseEditModal;
 
 // Date search, missed-hearing correction notice, and app update shortcut.
 function renderCorrection(){
-  const d=$('correctionDate')?.value;
+  const today=localDateFor(new Date());
   const box=$('correctionResults'); if(!box)return;
-  if(!d){box.innerHTML='<p class="muted">Select a date to check.</p>';return}
-  const found=cases.filter(c=>c.date===d);
-  box.innerHTML=found.length?'<h3>Cases needing date review</h3>'+found.map((c,i)=>`<article class="find-case-item"><button class="case-number-link" onclick="openCase(${cases.indexOf(c)})">${c.number}</button><div>${c.district||''} — ${c.court||''}</div><div>${c.parties||''} | ${c.type||''}</div><p>Next hearing date: ${formatCaseDate(c.date)}. Please confirm or edit this date.</p><button type="button" onclick="editCase(${cases.indexOf(c)})">EDIT DATE</button></article>`).join(''):'<p class="muted">No cases found for this date.</p>';
+  const found=cases.filter(c=>c.date&&c.date<today);
+  box.innerHTML=found.length?'<h3>অতিবাহিত তারিখের মামলা</h3>'+found.map(c=>`<article class="find-case-item"><button class="case-number-link" onclick="openCase(${cases.indexOf(c)})">${c.number}</button><div><b>জেলা:</b> ${c.district||''}</div><div><b>আদালত:</b> ${c.court||''}</div><div><b>পক্ষ:</b> ${c.parties||''}</div><div><b>মামলার ধরন:</b> ${c.type||''}</div><div><b>ধার্য তারিখ:</b> ${formatCaseDate(c.date)}</div><p><b>নোট:</b> ${c.note||'কোনো নোট নেই।'}</p><button type="button" onclick="editCase(${cases.indexOf(c)})">EDIT DATE</button></article>`).join(''):'<p class="muted">কোনো অতিবাহিত তারিখের মামলা নেই।</p>';
 }
 if($('correctionDate'))$('correctionDate').value=localDateFor(new Date());
 if($('correctionDate'))$('correctionDate').onchange=renderCorrection;
