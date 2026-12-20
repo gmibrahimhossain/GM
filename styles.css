@@ -11,7 +11,7 @@ body{background:#050505;color:#f3f4f6}.shell{background:#050505}.card,.sound-box
 .find-date-row{display:flex;align-items:center;gap:14px;margin:12px 0}.find-date-row label{color:#aaa;min-width:90px}.find-date-row input{margin:0;max-width:220px}.find-case-box h3{font-size:16px;color:#fff}.find-case-item{border:1px solid #333;border-radius:12px;padding:13px;margin:10px 0;background:#181818}.find-case-item div{margin-top:5px;color:#ddd}.find-case-item p{color:#aaa;margin:8px 0 0;white-space:pre-wrap}
 .logout-item{margin-top:auto;color:#fca5a5}.logout-item:hover{background:#7f1d1d;color:#fff}
 /* Visible calendar button for every date field. */
-.date-picker-host{position:relative!important}
+.date-picker-host{position:relative!important;display:block;width:100%;min-width:0}
 .date-picker-icon{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:5;width:38px;height:38px;padding:0;border:0;border-radius:8px;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .date-picker-icon:hover,.date-picker-icon:focus{background:rgba(37,99,235,.35);outline:2px solid #2563eb}
 .date-picker-host input[type="date"]{padding-right:52px!important}
