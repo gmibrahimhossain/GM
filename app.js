@@ -80,7 +80,7 @@ function renderCorrection(){
 if($('correctionDate'))$('correctionDate').value=localDateFor(new Date());
 if($('correctionDate'))$('correctionDate').onchange=renderCorrection;
 if($('updateAppBtn'))$('updateAppBtn').onclick=()=>location.reload(true);
-document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{let t=$(btn.dataset.target);if(t)t.classList.remove('hidden')}));
+document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{let t=$(btn.dataset.target);if(t)t.classList.remove('hidden');if(btn.dataset.target==='correctionSection'){t?.scrollIntoView({behavior:'smooth',block:'center'});let d=$('correctionDate');if(d){d.value=localDateFor(new Date());renderCorrection();d.focus();try{d.showPicker?.()}catch(e){}}}}));
 
 // Latest options and safer case deletion confirmation.
 caseTypes.push('১৪৫ ধারার মামলা','রিভিশন মামলা','আপীল মামলা');
