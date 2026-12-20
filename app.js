@@ -85,7 +85,7 @@ courts.unshift('ADM COURT','মহানগর দায়রা জজ আদা�
 if($('caseType')) $('caseType').innerHTML='<option value="">Select case type</option>'+caseTypes.map(x=>`<option>${x}</option>`).join('');
 if($('caseCourt')) $('caseCourt').innerHTML='<option value="">আদালত নির্বাচন করুন</option>'+courts.map(x=>`<option>${x}</option>`).join('');
 function removeCase(i){
-  if(!window.confirm('এই মামলাটি কি ডিলিট করবেন?')) return;
+  if(!window.confirm('Do you want to delete this case?')) return;
   cases.splice(Number(i),1);
   localStorage.setItem('case-diary',JSON.stringify(cases));
   renderCases();
