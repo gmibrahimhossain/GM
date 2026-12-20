@@ -29,6 +29,10 @@ $('setupPanel').classList.add('hidden');
 // Remove the ringtone feature completely while preserving other reminder options.
 document.querySelectorAll('label').forEach(label=>{if(label.textContent.trim().startsWith('RINGTONE'))label.remove()});
 ['soundPanel','toneSelect','previewTone','soundEnabled','reminderTone'].forEach(id=>$(id)?.remove());
+
+// Remove the Reminder feature completely from the interface.
+document.querySelector('[data-target="reminderSection"]')?.remove();
+document.querySelector('.reminder-box')?.remove();
 $('reminderMenuBtn').onclick=()=>$('reminderMenu').classList.toggle('hidden');$('reminderRepeat').onchange=()=>$('reminderCustomDays').classList.toggle('hidden',$('reminderRepeat').value!=='custom');$('addReminder').onclick=async()=>{let text=$('reminderText').value.trim(),date=$('reminderDate').value,time=$('reminderTime').value;if(!text||!date||!time)return alert('Enter reminder text, date and time.');if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission();reminders.push({text,date,time,repeat:$('reminderRepeat').value,snooze:Number($('reminderSnooze').value),tone:$('reminderTone').value,vibration:$('reminderVibration').checked,customDays:$('reminderCustomDays').value});localStorage.setItem('vault-reminders',JSON.stringify(reminders));$('reminderText').value='';renderReminders()};setInterval(checkReminders,15000);
 if($('timeOk'))$('timeOk').onclick=()=>{$('reminderTime').blur();$('timeOk').textContent='OK ✓';setTimeout(()=>$('timeOk').textContent='OK',1200)};
 document.querySelector('.reminder-box')?.setAttribute('id','reminderSection');document.querySelector('.case-box')?.setAttribute('id','caseSection');document.querySelectorAll('.nav-item').forEach(btn=>btn.onclick=()=>{let target=$(btn.dataset.target)||($(btn.dataset.target==='filesSection'?'dropZone':btn.dataset.target));if(target){target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(btn.dataset.target==='soundPanel')$('soundPanel').classList.remove('hidden')}});
