@@ -93,3 +93,7 @@ function removeCase(i){
   localStorage.setItem('case-diary',JSON.stringify(cases));
   renderCases();
 }
+
+// Keep only the file-search control in the toolbar.
+document.querySelector('.toolbar .upload')?.remove();
+document.querySelector('.toolbar #filter')?.remove();
