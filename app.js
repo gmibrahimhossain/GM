@@ -85,10 +85,13 @@ courts.unshift('ADM COURT','মহানগর দায়রা জজ আদা�
 if($('caseType')) $('caseType').innerHTML='<option value="">Select case type</option>'+caseTypes.map(x=>`<option>${x}</option>`).join('');
 if($('caseCourt')) $('caseCourt').innerHTML='<option value="">আদালত নির্বাচন করুন</option>'+courts.map(x=>`<option>${x}</option>`).join('');
 function removeCase(i){
-  if(!window.confirm('Do you want to delete this case?')) return;
-  cases.splice(Number(i),1);
-  localStorage.setItem('case-diary',JSON.stringify(cases));
-  renderCases();
+  const old=$('deleteCaseConfirm'); if(old)old.remove();
+  const modal=document.createElement('div'); modal.id='deleteCaseConfirm';
+  modal.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);padding:20px';
+  modal.innerHTML='<div style="width:min(420px,100%);background:#151515;color:#fff;border:1px solid #444;border-radius:18px;padding:26px;box-shadow:0 18px 60px #000"><p style="font-size:20px;margin:0 0 24px">Do you want to delete this case?</p><div style="display:flex;gap:12px;justify-content:flex-end"><button type="button" id="cancelDeleteCase" style="background:#333;color:#fff;border:0;border-radius:10px;padding:12px 18px">CANCEL</button><button type="button" id="confirmDeleteCase" style="background:#dc3545;color:#fff;border:0;border-radius:10px;padding:12px 18px">DELETE</button></div></div>';
+  document.body.append(modal);
+  $('cancelDeleteCase').onclick=()=>modal.remove();
+  $('confirmDeleteCase').onclick=()=>{cases.splice(Number(i),1);localStorage.setItem('case-diary',JSON.stringify(cases));modal.remove();renderCases()};
 }
 
 // Keep only the file-search control in the toolbar.
