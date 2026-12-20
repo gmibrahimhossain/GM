@@ -76,10 +76,8 @@ function renderCorrection(){
   const found=cases.filter(c=>c.date&&c.date<today);
   box.innerHTML=found.length?'<h3>অতিবাহিত তারিখের মামলা</h3>'+found.map(c=>`<article class="find-case-item"><button class="case-number-link" onclick="openCase(${cases.indexOf(c)})">${c.number}</button><div><b>জেলা:</b> ${c.district||''}</div><div><b>আদালত:</b> ${c.court||''}</div><div><b>পক্ষ:</b> ${c.parties||''}</div><div><b>মামলার ধরন:</b> ${c.type||''}</div><div><b>ধার্য তারিখ:</b> ${formatCaseDate(c.date)}</div><p><b>নোট:</b> ${c.note||'কোনো নোট নেই।'}</p><button type="button" onclick="editCase(${cases.indexOf(c)})">EDIT DATE</button></article>`).join(''):'<p class="muted">কোনো অতিবাহিত তারিখের মামলা নেই।</p>';
 }
-if($('correctionDate'))$('correctionDate').value=localDateFor(new Date());
-if($('correctionDate'))$('correctionDate').onchange=renderCorrection;
 if($('updateAppBtn'))$('updateAppBtn').onclick=()=>location.reload(true);
-document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{let t=$(btn.dataset.target);if(t)t.classList.remove('hidden');if(btn.dataset.target==='correctionSection'){t?.scrollIntoView({behavior:'smooth',block:'center'});let d=$('correctionDate');if(d){d.value=localDateFor(new Date());renderCorrection();d.focus();try{d.showPicker?.()}catch(e){}}}}));
+document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{let t=$(btn.dataset.target);if(t)t.classList.remove('hidden');if(btn.dataset.target==='correctionSection'){t?.scrollIntoView({behavior:'smooth',block:'center'});renderCorrection();}}));
 
 // Latest options and safer case deletion confirmation.
 caseTypes.push('১৪৫ ধারার মামলা','রিভিশন মামলা','আপীল মামলা');
