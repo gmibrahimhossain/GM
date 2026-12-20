@@ -1,6 +1,6 @@
 const SUPABASE_URL='https://jtubditbgqvdihbbboyo.supabase.co';
 const SUPABASE_KEY='sb_publishable_MymEfW74LqHcFw-usqVuTA_b59MGcCp';
-const vaultClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let files=[];
+const vaultClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});let files=[];
 const $=id=>document.getElementById(id);const fmt=n=>n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:`${(n/1048576).toFixed(1)} MB`;
 const caseTypes=['মানি স্যুট মামলা','অর্থ ঋণ মামলা','অগ্রক্রয় বা প্রি-এম্পশন মামলা','বাটোয়ারা মামলা','ভাড়াটিয়া উচ্ছেদের মামলা','ভরণপোষণের মামলা','ভূমি জরিপ ট্রাইব্যুনালের মামলা','অর্থ জারি মামলা','৩০২ ধারার মামলা','পেনাল কোডের ৩০৭/৩২৫/৩২৬ ধারার মামলা','পেনাল কোডের ৩৭৯/৩৮০/৩৮১ ধারার মামলা','পেনাল কোডের ৪০৬/৪২০ ধারার মামলা','NI ACT এর মামলা','পেনাল কোডের ৪৬৫/৪৬৭/৪৭১ ধারার মামলা','ধর্ষণ মামলা','উচ্ছেদ মামলা','ভূমি অপরাধ প্রতিরোধ মামলা','নিষেধাজ্ঞার মামলা'];
 function makeCaseTypeSelect(id){let old=$(id);if(!old||old.tagName==='SELECT')return old;let s=document.createElement('select');s.id=id;s.className=old.className;s.innerHTML='<option value="">Select case type</option>'+caseTypes.map(x=>`<option>${x}</option>`).join('');old.replaceWith(s);return s}
