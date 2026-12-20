@@ -59,6 +59,19 @@ function openCaseEditModal(index){let c=cases[Number(index)];if(!c)return;let pi
 let copyOptions=(from,to)=>$(to).innerHTML=$(from).innerHTML;copyOptions('caseDistrict','editCaseDistrict');copyOptions('caseCourt','editCaseCourt');let selectValue=(id,value)=>{let el=$(id),v=String(value||'');el.value=v;if(el.value!==v){let o=[...el.options].find(x=>x.text.trim()===v.trim()||x.text.toLowerCase()===v.toLowerCase());if(o)el.value=o.value}};selectValue('editCaseDistrict',pick('district'));selectValue('editCaseCourt',pick('court'));$('editCaseParties').value=pick('parties','party');$('editCaseNumber').value=pick('number','caseno');$('editCaseType').value=pick('type','year');$('editCaseDate').value=pick('date','hearing');$('editCaseNote').value=pick('note','brief');modal.classList.remove('hidden');$('saveEditedCase').onclick=()=>{let updated={district:$('editCaseDistrict').value,court:$('editCaseCourt').value,parties:$('editCaseParties').value.trim(),number:$('editCaseNumber').value.trim(),type:$('editCaseType').value.trim(),date:$('editCaseDate').value,note:$('editCaseNote').value.trim()};if(!updated.district||!updated.court||!updated.number||!updated.date)return alert('Enter district, court, case number and hearing date.');cases[Number(index)]=updated;localStorage.setItem('case-diary',JSON.stringify(cases));modal.remove();renderCases()}}
 window.editCase=openCaseEditModal;
 
+// Date search, missed-hearing correction notice, and app update shortcut.
+function renderCorrection(){
+  const d=$('correctionDate')?.value;
+  const box=$('correctionResults'); if(!box)return;
+  if(!d){box.innerHTML='<p class="muted">Select a date to check.</p>';return}
+  const found=cases.filter(c=>c.date===d);
+  box.innerHTML=found.length?'<h3>Cases needing date review</h3>'+found.map((c,i)=>`<article class="find-case-item"><button class="case-number-link" onclick="openCase(${cases.indexOf(c)})">${c.number}</button><div>${c.district||''} — ${c.court||''}</div><div>${c.parties||''} | ${c.type||''}</div><p>Next hearing date: ${formatCaseDate(c.date)}. Please confirm or edit this date.</p><button type="button" onclick="editCase(${cases.indexOf(c)})">EDIT DATE</button></article>`).join(''):'<p class="muted">No cases found for this date.</p>';
+}
+if($('correctionDate'))$('correctionDate').value=localDateFor(new Date());
+if($('correctionDate'))$('correctionDate').onchange=renderCorrection;
+if($('updateAppBtn'))$('updateAppBtn').onclick=()=>location.reload(true);
+document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{let t=$(btn.dataset.target);if(t)t.classList.remove('hidden')}));
+
 // Latest options and safer case deletion confirmation.
 caseTypes.push('১৪৫ ধারার মামলা','রিভিশন মামলা','আপীল মামলা');
 courts.unshift('ADM COURT','মহানগর দায়রা জজ আদালত','সিভিল জজ আদালত');
