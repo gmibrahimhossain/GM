@@ -193,3 +193,7 @@ if($('monthMenuBtn')&&$('monthButtons')){
   if(nav&&!btn){const b=document.createElement('button');b.id='addFilesMenuBtn';b.className='nav-item';b.type='button';b.innerHTML='＋ <span>ADD FILES</span>';const ref=nav.querySelector('[data-target="filesSection"]')||nav.querySelector('.side-caption');ref?.after(b);b.onclick=()=>{input.value='';input.click()}}
   input.onchange=e=>{if(e.target.files?.length)addFiles(e.target.files)};
 })();
+
+
+// Final ADD FILES menu fallback
+setTimeout(()=>{const nav=document.getElementById('sideNav');if(!nav||document.getElementById('addFilesMenuBtn'))return;let input=document.getElementById('fileInput');if(!input){input=document.createElement('input');input.id='fileInput';input.type='file';input.multiple=true;document.body.append(input)}input.style.display='none';input.accept='.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif,.webp,.svg,.mp4,.mov,.avi,.mkv,.webm,video/*,image/*,application/pdf';let b=document.createElement('button');b.id='addFilesMenuBtn';b.className='nav-item';b.type='button';b.innerHTML='＋ <span>ADD FILES</span>';nav.querySelector('.side-caption')?.after(b);b.onclick=()=>{input.value='';input.click()};input.onchange=e=>e.target.files?.length&&addFiles(e.target.files)},1000);
