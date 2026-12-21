@@ -135,3 +135,7 @@ if($('monthMenuBtn')&&$('monthButtons')){
   $('monthButtons').querySelectorAll('.month-button').forEach(button=>button.onclick=()=>renderMonthCases(Number(button.dataset.monthIndex)));
   $('monthMenuBtn').onclick=()=>{$('monthSection').classList.remove('hidden');$('monthSection').scrollIntoView({behavior:'smooth',block:'center'});};
 }
+
+
+// GM DIARY branding and red case dates
+(()=>{document.title='GM DIARY';document.querySelectorAll('.brand h1,.side-title').forEach(el=>el.textContent='GM DIARY');const style=document.createElement('style');style.textContent='.case-item b,.find-case-item div:nth-of-type(5),.case-detail-row:last-of-type b{color:#ef4444!important}';document.head.append(style);})();
