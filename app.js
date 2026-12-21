@@ -1,4 +1,4 @@
-const SUPABASE_URL='https://jtubditbgqvdihbbboyo.supabase.co';=
+const SUPABASE_URL='https://jtubditbgqvdihbbboyo.supabase.co';
 const SUPABASE_KEY='sb_publishable_MymEfW74LqHcFw-usqVuTA_b59MGcCp';
 const vaultClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});let files=[];
 const $=id=>document.getElementById(id);const fmt=n=>n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:`${(n/1048576).toFixed(1)} MB`;
