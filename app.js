@@ -624,11 +624,4 @@ setTimeout(()=>{const nav=document.getElementById('sideNav');if(!nav||document.g
   document.head.appendChild(style);
 })();
 
-<p class="policy-warning">
-  <strong>Important Notice:</strong>
-  Do not store confidential or unlawful documents in GM DIARY.
-  This app is not a substitute for a backup. Users are responsible
-  for keeping copies of necessary documents and maintaining a
-  separate secure backup. In the event of file loss, account issues,
-  or service interruption, users must rely on their own backup.
-</p>
+
