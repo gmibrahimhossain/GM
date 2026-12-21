@@ -316,5 +316,157 @@ if($('monthMenuBtn')&&$('monthButtons')){
   document.head.appendChild(style);
 })();
 
+// Privacy Policy, Terms of Use and Activity History
+(() => {
+  const nav = document.getElementById('sideNav');
+  const root = document.querySelector('.app-content');
+
+  if (!nav || !root || document.getElementById('privacyMenuBtn')) return;
+
+  const makeButton = (id, text, icon) => {
+    const button = document.createElement('button');
+    button.id = id;
+    button.className = 'nav-item';
+    button.type = 'button';
+    button.innerHTML = `${icon} <span>${text}</span>`;
+    nav.appendChild(button);
+    return button;
+  };
+
+  const activityButton = makeButton(
+    'activityMenuBtn',
+    'ACTIVITY HISTORY',
+    '▤'
+  );
+
+  const privacyButton = makeButton(
+    'privacyMenuBtn',
+    'PRIVACY & TERMS',
+    '▣'
+  );
+
+  const activitySection = document.createElement('section');
+  activitySection.id = 'activitySection';
+  activitySection.className = 'case-box hidden';
+  activitySection.innerHTML = `
+    <h2>▤ ACTIVITY HISTORY</h2>
+    <p>আপনার account-এর file activity এখানে দেখা যাবে।</p>
+    <div id="activityResults">
+      <p class="muted">Loading...</p>
+    </div>
+  `;
+
+  const privacySection = document.createElement('section');
+  privacySection.id = 'privacySection';
+  privacySection.className = 'case-box hidden';
+  privacySection.innerHTML = `
+    <h2>▣ PRIVACY POLICY & TERMS OF USE</h2>
+
+    <div class="policy-card">
+      <h3>Privacy Policy</h3>
+      <p>
+        GM DIARY আপনার account-এর ফাইল ও মামলা-সংক্রান্ত তথ্য
+        ব্যক্তিগতভাবে সংরক্ষণ করে। প্রতিটি user কেবল নিজের অনুমোদিত
+        তথ্য দেখতে পারে। তথ্য অন্য কারও কাছে বিক্রি বা প্রকাশ করা হয় না।
+      </p>
+
+      <h3>Terms of Use</h3>
+      <p>
+        এই অ্যাপ আইনজীবীর ব্যক্তিগত পেশাগত ব্যবহারের জন্য।
+        নিজের password গোপন রাখুন এবং অন্যের account ব্যবহার করবেন না।
+        বেআইনি বা অননুমোদিত তথ্য সংরক্ষণ করা যাবে না।
+      </p>
+
+      <p class="policy-date">
+        Last updated: 21 December 2026
+      </p>
+    </div>
+  `;
+
+  root.append(activitySection, privacySection);
+
+  activityButton.onclick = async () => {
+    activitySection.classList.remove('hidden');
+    activitySection.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+
+    const box = document.getElementById('activityResults');
+    const {
+      data: { user }
+    } = await vaultClient.auth.getUser();
+
+    const { data, error } = await vaultClient
+      .from('activity_history')
+      .select('action,target,created_at')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(100);
+
+    if (error) {
+      box.innerHTML =
+        '<p class="muted">Activity history is not available yet.</p>';
+      return;
+    }
+
+    box.innerHTML = data.length
+      ? data
+          .map(
+            item => `
+              <article class="find-case-item">
+                <b>${item.action}</b>
+                <div>${item.target || ''}</div>
+                <p>
+                  ${new Date(item.created_at).toLocaleString('en-BD')}
+                </p>
+              </article>
+            `
+          )
+          .join('')
+      : '<p class="muted">No activity recorded yet.</p>';
+  };
+
+  privacyButton.onclick = () => {
+    privacySection.classList.remove('hidden');
+    privacySection.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  };
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+    #privacySection,
+    #activitySection {
+      background: #000 !important;
+      color: #fff !important;
+    }
+
+    .policy-card {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 14px;
+      padding: 18px;
+      line-height: 1.7;
+    }
+
+    .policy-card h3 {
+      color: #60a5fa;
+    }
+
+    .policy-card p {
+      color: #fff;
+    }
+
+    .policy-date {
+      color: #aaa !important;
+      font-size: 12px;
+    }
+  `;
+
+  document.head.appendChild(style);
+})();
 // Final ADD FILES menu fallback
 setTimeout(()=>{const nav=document.getElementById('sideNav');if(!nav||document.getElementById('addFilesMenuBtn'))return;let input=document.getElementById('fileInput');if(!input){input=document.createElement('input');input.id='fileInput';input.type='file';input.multiple=true;document.body.append(input)}input.style.display='none';input.accept='.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif,.webp,.svg,.mp4,.mov,.avi,.mkv,.webm,video/*,image/*,application/pdf';let b=document.createElement('button');b.id='addFilesMenuBtn';b.className='nav-item';b.type='button';b.innerHTML='＋ <span>ADD FILES</span>';nav.querySelector('.side-caption')?.after(b);b.onclick=()=>{input.value='';input.click()};input.onchange=e=>e.target.files?.length&&addFiles(e.target.files)},1000);
