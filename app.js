@@ -147,3 +147,23 @@ if($('monthMenuBtn')&&$('monthButtons')){
 
 // Ensure month names are white on black buttons
 (()=>{const style=document.createElement('style');style.textContent='#monthButtons .month-button{background:#000!important;color:#fff!important;border:1px solid #fff!important}';document.head.append(style);})();
+
+
+// CONTACT menu
+(()=>{
+  if(document.getElementById('contactMenuBtn'))return;
+  const nav=document.getElementById('sideNav');
+  if(!nav)return;
+  const btn=document.createElement('button');
+  btn.id='contactMenuBtn';btn.className='nav-item';btn.type='button';btn.innerHTML='☎ <span>CONTACT</span>';
+  const ref=nav.querySelector('[data-target="correctionSection"]')||nav.lastElementChild;
+  ref?.before(btn);
+  const section=document.createElement('section');
+  section.id='contactSection';section.className='case-box hidden';
+  section.innerHTML='<h2>☎ CONTACT</h2><div class="contact-card"><h3>GM IBRAHIM HOSSAIN</h3><p>ADVOCATE</p><p>JUDGE COURT, GAZIPUR.</p><p>PH- <a href="tel:01711278257">01711278257</a></p></div>';
+  document.querySelector('.app-content')?.append(section);
+  btn.onclick=()=>{section.classList.remove('hidden');section.scrollIntoView({behavior:'smooth',block:'center'});nav.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');};
+  const style=document.createElement('style');
+  style.textContent='#contactSection{background:#000!important;color:#fff!important}#contactSection h2,#contactSection p{color:#fff!important}.contact-card{background:#000!important;color:#fff!important;text-align:center;padding:24px;border-radius:14px}.contact-card h3{color:#00f!important;margin:0 0 14px}.contact-card p{color:#fff!important;margin:8px 0}.contact-card a{color:#f00!important;font-weight:700;text-decoration:none}';
+  document.head.append(style);
+})();
