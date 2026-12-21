@@ -1,4 +1,4 @@
-const SUPABASE_URL='https://jtubditbgqvdihbbboyo.supabase.co';
+const SUPABASE_URL='https://jtubditbgqvdihbbboyo.supabase.co';=
 const SUPABASE_KEY='sb_publishable_MymEfW74LqHcFw-usqVuTA_b59MGcCp';
 const vaultClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});let files=[];
 const $=id=>document.getElementById(id);const fmt=n=>n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:`${(n/1048576).toFixed(1)} MB`;
@@ -194,6 +194,127 @@ if($('monthMenuBtn')&&$('monthButtons')){
   input.onchange=e=>{if(e.target.files?.length)addFiles(e.target.files)};
 })();
 
+// Privacy Policy, Terms of Use and Activity History
+(() => {
+  const nav = document.getElementById('sideNav');
+  const root = document.querySelector('.app-content');
+  if (!nav || !root || document.getElementById('privacyMenuBtn')) return;
+
+  const makeButton = (id, text, icon) => {
+    const b = document.createElement('button');
+    b.id = id;
+    b.className = 'nav-item';
+    b.type = 'button';
+    b.innerHTML = `${icon} <span>${text}</span>`;
+    nav.appendChild(b);
+    return b;
+  };
+
+  const activityBtn = makeButton('activityMenuBtn', 'ACTIVITY HISTORY', '▤');
+  const privacyBtn = makeButton('privacyMenuBtn', 'PRIVACY & TERMS', '▣');
+
+  const activity = document.createElement('section');
+  activity.id = 'activitySection';
+  activity.className = 'case-box hidden';
+  activity.innerHTML = `
+    <h2>▤ ACTIVITY HISTORY</h2>
+    <p>আপনার account-এর file activity এখানে দেখা যাবে।</p>
+    <div id="activityResults"><p class="muted">Loading...</p></div>
+  `;
+
+  const privacy = document.createElement('section');
+  privacy.id = 'privacySection';
+  privacy.className = 'case-box hidden';
+  privacy.innerHTML = `
+    <h2>▣ PRIVACY POLICY & TERMS OF USE</h2>
+    <div class="policy-card">
+      <h3>Privacy Policy</h3>
+      <p>
+        GM DIARY আপনার account-এর ফাইল ও মামলা-সংক্রান্ত তথ্য ব্যক্তিগতভাবে সংরক্ষণ করে।
+        প্রতিটি user কেবল নিজের অনুমোদিত তথ্য দেখতে পারে।
+        তথ্য অন্য কারও কাছে বিক্রি বা প্রকাশ করা হয় না।
+      </p>
+
+      <h3>Terms of Use</h3>
+      <p>
+        এই অ্যাপ আইনজীবীর ব্যক্তিগত পেশাগত ব্যবহারের জন্য।
+        নিজের password গোপন রাখুন এবং অন্যের account ব্যবহার করবেন না।
+        বেআইনি বা অননুমোদিত তথ্য সংরক্ষণ করা যাবে না।
+      </p>
+
+      <p class="policy-date">Last updated: 21 December 2026</p>
+    </div>
+  `;
+
+  root.append(activity, privacy);
+
+  activityBtn.onclick = async () => {
+    activity.classList.remove('hidden');
+    activity.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    const box = document.getElementById('activityResults');
+    const { data: { user } } = await vaultClient.auth.getUser();
+
+    const { data, error } = await vaultClient
+      .from('activity_history')
+      .select('action,target,created_at')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(100);
+
+    if (error) {
+      box.innerHTML = '<p class="muted">Activity history is not available yet.</p>';
+      return;
+    }
+
+    box.innerHTML = data.length
+      ? data.map(item => `
+          <article class="find-case-item">
+            <b>${item.action}</b>
+            <div>${item.target || ''}</div>
+            <p>${new Date(item.created_at).toLocaleString('en-BD')}</p>
+          </article>
+        `).join('')
+      : '<p class="muted">No activity recorded yet.</p>';
+  };
+
+  privacyBtn.onclick = () => {
+    privacy.classList.remove('hidden');
+    privacy.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #privacySection,
+    #activitySection {
+      background: #000 !important;
+      color: #fff !important;
+    }
+
+    .policy-card {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 14px;
+      padding: 18px;
+      line-height: 1.7;
+    }
+
+    .policy-card h3 {
+      color: #60a5fa;
+    }
+
+    .policy-card p {
+      color: #fff;
+    }
+
+    .policy-date {
+      color: #aaa !important;
+      font-size: 12px;
+    }
+  `;
+
+  document.head.appendChild(style);
+})();
 
 // Final ADD FILES menu fallback
 setTimeout(()=>{const nav=document.getElementById('sideNav');if(!nav||document.getElementById('addFilesMenuBtn'))return;let input=document.getElementById('fileInput');if(!input){input=document.createElement('input');input.id='fileInput';input.type='file';input.multiple=true;document.body.append(input)}input.style.display='none';input.accept='.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif,.webp,.svg,.mp4,.mov,.avi,.mkv,.webm,video/*,image/*,application/pdf';let b=document.createElement('button');b.id='addFilesMenuBtn';b.className='nav-item';b.type='button';b.innerHTML='＋ <span>ADD FILES</span>';nav.querySelector('.side-caption')?.after(b);b.onclick=()=>{input.value='';input.click()};input.onchange=e=>e.target.files?.length&&addFiles(e.target.files)},1000);
