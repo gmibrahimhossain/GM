@@ -167,3 +167,17 @@ if($('monthMenuBtn')&&$('monthButtons')){
   style.textContent='#contactSection{background:#000!important;color:#fff!important}#contactSection h2,#contactSection p{color:#fff!important}.contact-card{background:#000!important;color:#fff!important;text-align:center;padding:24px;border-radius:14px}.contact-card h3{color:#00f!important;margin:0 0 14px}.contact-card p{color:#fff!important;margin:8px 0}.contact-card a{color:#f00!important;font-weight:700;text-decoration:none}';
   document.head.append(style);
 })();
+
+
+// ADD FILES menu: open the existing secure uploader for documents, images and videos.
+(()=>{
+  const input=$('fileInput'),nav=$('sideNav');
+  if(!input||!nav||$('addFilesMenuBtn'))return;
+  input.setAttribute('accept','.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.jpg,.jpeg,.png,.gif,.webp,.svg,.mp4,.mov,.avi,.mkv,.webm,video/*,image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  const btn=document.createElement('button');
+  btn.id='addFilesMenuBtn';btn.className='nav-item';btn.type='button';btn.innerHTML='＋ <span>ADD FILES</span>';
+  const ref=nav.querySelector('[data-target="filesSection"]')||nav.querySelector('.side-caption');
+  ref?.after(btn);
+  btn.onclick=()=>{input.value='';input.click()};
+  input.onchange=e=>{if(e.target.files?.length)addFiles(e.target.files)};
+})();
