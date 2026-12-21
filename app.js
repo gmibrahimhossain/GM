@@ -139,3 +139,7 @@ if($('monthMenuBtn')&&$('monthButtons')){
 
 // GM DIARY branding and red case dates
 (()=>{document.title='GM DIARY';document.querySelectorAll('.brand h1,.side-title').forEach(el=>el.textContent='GM DIARY');const style=document.createElement('style');style.textContent='.case-item b,.find-case-item div:nth-of-type(5),.case-detail-row:last-of-type b{color:#ef4444!important}';document.head.append(style);})();
+
+
+// MONTH menu colors
+(()=>{const style=document.createElement('style');style.textContent='#monthSection{background:#000!important;color:#fff!important}#monthSection h2,#monthSection h3,#monthSection p,#monthSection label,#monthResults{color:#fff!important}#monthButtons .month-button{background:#fff!important;color:#000!important}';document.head.append(style);})();
