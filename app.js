@@ -143,3 +143,7 @@ if($('monthMenuBtn')&&$('monthButtons')){
 
 // MONTH menu colors
 (()=>{const style=document.createElement('style');style.textContent='#monthSection{background:#000!important;color:#fff!important}#monthSection h2,#monthSection h3,#monthSection p,#monthSection label,#monthResults{color:#fff!important}#monthButtons .month-button{background:#fff!important;color:#000!important}';document.head.append(style);})();
+
+
+// Ensure month names are white on black buttons
+(()=>{const style=document.createElement('style');style.textContent='#monthButtons .month-button{background:#000!important;color:#fff!important;border:1px solid #fff!important}';document.head.append(style);})();
