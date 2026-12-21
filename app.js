@@ -1,3 +1,4 @@
+
 const SUPABASE_URL='https://jtubditbgqvdihbbboyo.supabase.co';
 const SUPABASE_KEY='sb_publishable_MymEfW74LqHcFw-usqVuTA_b59MGcCp';
 const vaultClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});let files=[];
@@ -120,3 +121,18 @@ if($('calendarDate')) $('calendarDate').onchange=()=>{const value=$('calendarDat
 function addDatePickerIcons(){document.querySelectorAll('input[type="date"]').forEach(input=>{if(input.dataset.calendarIcon)return;let host=document.createElement('span');host.className='date-picker-host';input.parentNode.insertBefore(host,input);host.append(input);let icon=document.createElement('button');icon.type='button';icon.className='date-picker-icon';icon.textContent='📅';icon.title='Open date picker';icon.setAttribute('aria-label','Open date picker');icon.onclick=e=>{e.preventDefault();e.stopPropagation();input.focus();try{input.showPicker?.()}catch(_){input.click()}};host.append(icon);input.dataset.calendarIcon='1'});}
 addDatePickerIcons();new MutationObserver(addDatePickerIcons).observe(document.body,{childList:true,subtree:true});
 document.querySelector('[data-target="findCaseSection"]')?.remove();$('findCaseSection')?.remove();
+
+// MONTH menu: show every case scheduled in the selected month.
+if($('monthMenuBtn')&&$('monthButtons')){
+  const monthNames=['january','february','march','april','may','june','july','august','september','october','november','december'];
+  const monthResults=$('monthResults');
+  $('monthButtons').innerHTML=monthNames.map((name,index)=>`<button type="button" class="month-button" data-month-index="${index}">${name}</button>`).join('');
+  const renderMonthCases=monthIndex=>{
+    const found=cases.filter(c=>{if(!c.date)return false;const d=new Date(c.date+'T00:00:00');return !Number.isNaN(d.getTime())&&d.getMonth()===monthIndex});
+    monthResults.innerHTML=found.length
+      ? `<h3>${monthNames[monthIndex]} মাসের মামলা (${found.length})</h3>`+found.map(c=>`<article class="find-case-item"><button class="case-number-link" onclick="openCase(${cases.indexOf(c)})">${c.number||'নম্বর নেই'}</button><div><b>জেলা:</b> ${c.district||''}</div><div><b>আদালত:</b> ${c.court||''}</div><div><b>পক্ষ:</b> ${c.parties||''}</div><div><b>মামলার ধরন:</b> ${c.type||''}</div><div><b>ধার্য তারিখ:</b> ${formatCaseDate(c.date)}</div><p><b>নোট:</b> ${c.note||'কোনো নোট নেই।'}</p></article>`).join('')
+      : `<p class="muted">${monthNames[monthIndex]} মাসে কোনো মামলা পাওয়া যায়নি।</p>`;
+  };
+  $('monthButtons').querySelectorAll('.month-button').forEach(button=>button.onclick=()=>renderMonthCases(Number(button.dataset.monthIndex)));
+  $('monthMenuBtn').onclick=()=>{$('monthSection').classList.remove('hidden');$('monthSection').scrollIntoView({behavior:'smooth',block:'center'});};
+}
