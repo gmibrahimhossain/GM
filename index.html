@@ -30,6 +30,7 @@
       <p id="authMessage" class="message"></p>
     </section>
 
+
     <section id="appView" class="hidden app-layout">
 <aside id="sideNav" class="side-nav"><div class="side-title">GM</div><button class="nav-item active" data-target="filesSection">▣ <span>My Files</span></button><button class="nav-item" data-target="reminderSection">⏰ <span>REMINDER</span></button><button class="nav-item" data-target="caseSection">📘 <span>CASE DIARY</span></button><button class="nav-item" data-target="findCaseSection">🔎 <span>FIND CASE</span></button><button id="monthMenuBtn" class="nav-item" data-target="monthSection">🗓 <span>MONTH</span></button><button class="nav-item" data-target="correctionSection">⚠ <span>CORRECTION</span></button><div class="side-caption">Secure storage</div><button id="dropFilesBtn" class="nav-item">↥ <span>DROP FILES</span></button><button id="updateAppBtn" class="nav-item">↻ <span>UPDATE APP</span></button><button id="logoutBtn" class="nav-item logout-item">↪ <span>LOG OUT</span></button></aside>
       <div class="app-content">
@@ -56,6 +57,10 @@
 </body>
 </html>
 
+
 <script>
 (()=>{const nav=document.getElementById('sideNav');if(!nav||document.getElementById('addFilesMenuBtn'))return;let input=document.getElementById('fileInput');if(!input){input=document.createElement('input');input.id='fileInput';input.type='file';input.multiple=true;document.body.append(input)}input.style.display='none';input.accept='.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.jpg,.jpeg,.png,.gif,.webp,.svg,.mp4,.mov,.avi,.mkv,.webm,video/*,image/*,application/pdf';const b=document.createElement('button');b.id='addFilesMenuBtn';b.className='nav-item';b.type='button';b.innerHTML='＋ <span>ADD FILES</span>';(nav.querySelector('[data-target="filesSection"]')||nav.querySelector('.side-caption'))?.after(b);b.onclick=()=>{input.value='';input.click()};input.onchange=e=>{if(e.target.files?.length&&typeof addFiles==='function')addFiles(e.target.files)};})();
+</script>
+<script>
+(()=>{const init=()=>{const nav=document.getElementById('sideNav'),grid=document.getElementById('fileGrid'),empty=document.getElementById('emptyState');if(!nav||!grid)return false;let b=document.getElementById('viewFilesMenuBtn');if(!b){b=document.createElement('button');b.id='viewFilesMenuBtn';b.className='nav-item';b.type='button';b.innerHTML='📂 <span>VIEW FILES</span>';const ref=nav.querySelector('[data-target="filesSection"]');if(ref)ref.after(b);else nav.appendChild(b)}const hide=()=>{grid.style.display='none';if(empty)empty.style.display='none'};const show=()=>{grid.style.display='';if(empty)empty.style.display='';b.classList.add('active');grid.scrollIntoView({behavior:'smooth',block:'start'})};b.onclick=show;hide();return true};let n=0;const t=setInterval(()=>{if(init()||++n>80)clearInterval(t)},250);init()})();
 </script>
