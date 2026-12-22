@@ -77,3 +77,6 @@
   document.addEventListener("click",function(e){var icon=e.target.closest&&e.target.closest(".date-picker-icon");if(icon){e.preventDefault();e.stopPropagation();openDate(icon.parentElement.querySelector("input[type=date]"));return}var input=e.target.closest&&e.target.closest("input[type=date]");if(input){openDate(input)}},true);
 })();
 </script></script>
+<script>
+(function(){function fix(){document.querySelectorAll(".date-picker-icon").forEach(function(b){var i=b.parentElement&&b.parentElement.querySelector("input[type=date]");if(!i||!i.id)return;var l=document.createElement("label");l.htmlFor=i.id;l.className=b.className;l.textContent="📅";l.title="Open date picker";b.replaceWith(l)});document.querySelectorAll("input[type=date]").forEach(function(i){i.style.pointerEvents="auto"})}fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})})();
+</script></script>
