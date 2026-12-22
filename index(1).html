@@ -46,6 +46,22 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <section id="appView" class="hidden app-layout">
 <aside id="sideNav" class="side-nav"><div class="side-title">GM</div><button class="nav-item active" data-target="filesSection">▣ <span>My Files</span></button><button class="nav-item" data-target="reminderSection">⏰ <span>REMINDER</span></button><button class="nav-item" data-target="caseSection">📘 <span>CASE DIARY</span></button><button class="nav-item" data-target="findCaseSection">🔎 <span>FIND CASE</span></button><button id="monthMenuBtn" class="nav-item" data-target="monthSection">🗓 <span>MONTH</span></button><button class="nav-item" data-target="correctionSection">⚠ <span>CORRECTION</span></button><div class="side-caption">Secure storage</div><button id="dropFilesBtn" class="nav-item">↥ <span>DROP FILES</span></button><button id="updateAppBtn" class="nav-item">↻ <span>UPDATE APP</span></button><button id="logoutBtn" class="nav-item logout-item">↪ <span>LOG OUT</span></button></aside>
       <div class="app-content">
@@ -53,23 +69,108 @@
       <header class="topbar"><div class="brand"><img class="profile-photo" src="gm-profile.webp" alt="GM" /><div><h1>GM</h1><p id="fileCount">0 files</p></div></div></header>
       <div class="toolbar"><label class="upload primary"><input id="fileInput" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp,.txt" />＋ Add Files</label><input id="search" class="search" placeholder="Search" aria-label="Search" /><button id="searchBtn" class="primary" type="button">SEARCH</button><select id="filter"><option value="all">All file types</option><option value="pdf">PDF</option><option value="word">Word</option><option value="image">Images</option><option value="other">Other</option></select></div>
       <section class="reminder-box"><div class="section-heading"><div><h2>⏰ Reminder</h2><p>Get notified at your selected date and time</p></div><button id="reminderMenuBtn" class="corner-menu" title="Reminder settings">⋮</button></div><div id="reminderMenu" class="reminder-menu hidden"><label>REPEAT<select id="reminderRepeat"><option value="once">ONCE</option><option value="daily">EVERY DAY</option><option value="custom">CUSTOM</option></select></label><label>SNOOZE<select id="reminderSnooze"><option value="0">OFF</option><option value="5">5 MINUTES</option><option value="10">10 MINUTES</option><option value="15">15 MINUTES</option></select></label><label>RINGTONE<select id="reminderTone"><option value="global">SELECTED RINGTONE</option><option value="0">TONE 01</option><option value="1">TONE 02</option><option value="2">TONE 03</option></select></label><label class="check-option"><input id="reminderVibration" type="checkbox" checked /> VIBRATION</label></div><div class="reminder-form"><input id="reminderText" placeholder="What should I remind you about?" /><input id="reminderDate" type="date" /><div class="time-confirm"><input id="reminderTime" type="time" /><button id="timeOk" type="button">OK</button></div><input id="reminderCustomDays" class="hidden" type="text" placeholder="CUSTOM DAYS: e.g. Mon, Wed, Fri" /><button id="addReminder" class="primary">SET REMINDER</button></div><div id="reminderList"></div></section>
-      <section class="case-box"><h2>📘 CASE DIARY</h2><p>Save case details and hearing dates</p><div class="case-form"><select id="caseDistrict"><option value="">Select district</option></select><select id="caseCourt"><option value="">আদালত নির্বাচন করুন</option></select><input id="caseParties" placeholder="Parties' names"/><input id="caseNumber" placeholder="Case number"/><input id="caseType" placeholder="Case type / year"/><div class="date-wrap"><input id="caseDate" type="date" placeholder="Enter the date" aria-label="Select hearing date" required/></div><textarea id="caseNote" placeholder="Brief case note"></textarea><button id="addCase" class="primary">Save Case</button></div><input id="caseSearch" class="case-search" placeholder="Search cases..."/><div id="caseList"></div></section>
+      <section class="case-box"><h2>📘 CASE DIARY</h2><p>Save case details and hearing dates</p><div class="case-form"><select id="caseDistrict"><option value="">Select district</option></select><select id="caseCourt"><option value="">আদালত নির্বাচন করুন</option></select><input id="caseParties" placeholder="Parties' names"/><input id="caseNumber" placeholder="Case number"/><input id="caseType" placeholder="Case type / year"/><div class="date-wrap"><div id="caseDateWrap" class="custom-date-wrap"><input id="caseDate" type="text" placeholder="Enter the date" aria-label="Select hearing date" readonly required/><button id="caseDateBtn" type="button" aria-label="Open calendar">📅</button><div id="caseCalendar" class="custom-calendar hidden"></div></div></div><textarea id="caseNote" placeholder="Brief case note"></textarea><button id="addCase" class="primary">Save Case</button></div><input id="caseSearch" class="case-search" placeholder="Search cases..."/><div id="caseList"></div></section>
       <section id="findCaseSection" class="case-box find-case-box"><h2>🔎 FIND CASE</h2><p>Choose a hearing date to see all cases scheduled for that date.</p><div class="find-date-row"><label for="findCaseDate">Select date</label><input id="findCaseDate" type="date" /></div><div id="findCaseResults"><p class="muted">Select a date to view cases.</p></div></section>
       <section id="monthSection" class="case-box hidden"><h2>🗓 MONTH</h2><p>মাস নির্বাচন করে ঐ মাসের সব মামলা দেখুন।</p><div id="monthButtons" class="month-buttons"></div><div id="monthResults"><p class="muted">একটি মাস নির্বাচন করুন।</p></div></section>
       <section id="correctionSection" class="case-box hidden"><h2>⚠ CORRECTION</h2><p>আজকের আগের তারিখ থাকা এবং নতুন তারিখ যোগ না হওয়া মামলাগুলো এখানে দেখাবে।</p><div id="correctionResults"><p class="muted">CORRECTION-এ ক্লিক করলে অতিবাহিত মামলাগুলো দেখা যাবে।</p></div></section>
       <section id="emptyState" class="empty hidden"><div>▤</div><h2>No files yet</h2><p>Click “Add Files” above to get started.</p></section>
       <section id="fileGrid" class="grid"></section>
-      </div>
-    </section>
-  </main>
-  <div id="caseModal" class="case-modal hidden"><div class="case-modal-card"><button id="closeCaseModal" class="case-modal-close">×</button><h2>CASE DETAILS</h2><div id="caseDetails"></div></div></div>
-  <template id="fileTemplate"><article class="file-card"><div class="file-icon"></div><div class="file-info"><h3 class="file-name"></h3><p class="file-meta"></p></div><div class="file-actions"><button class="download" title="ডাউনলোড">↓</button><button class="delete" title="মুছে ফেলুন">×</button></div></article></template>
-  <script>
-    (function(){const types=['মানি স্যুট মামলা','অর্থ ঋণ মামলা','অগ্রক্রয় বা প্রি-এম্পশন মামলা','বাটোয়ারা মামলা','ভাড়াটিয়া উচ্ছেদের মামলা','ভরণপোষণের মামলা','ভূমি জরিপ ট্রাইব্যুনালের মামলা','অর্থ জারি মামলা','৩০২ ধারার মামলা','পেনাল কোডের ৩০৭/৩২৫/৩২৬ ধারার মামলা','পেনাল কোডের ৩৭৯/৩৮০/৩৮১ ধারার মামলা','পেনাল কোডের ৪০৬/৪২০ ধারার মামলা','NI ACT এর মামলা','পেনাল কোডের ৪৬৫/৪৬৭/৪৭১ ধারার মামলা','ধর্ষণ মামলা','উচ্ছেদ মামলা','ভূমি অপরাধ প্রতিরোধ মামলা','নিষেধাজ্ঞার মামলা'];const old=document.getElementById('caseType');if(old){const s=document.createElement('select');s.id='caseType';s.innerHTML='<option value="">Select case type</option>'+types.map(x=>`<option>${x}</option>`).join('');old.replaceWith(s)}})();
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js?v=hide-drop-files-20261220-1"></script></body>body>
-</html>html>
-
-
-The focused UI element is 0 AXWebArea raw.githubusercontent.com/gmibrahimhossain/GM/main/index%281%29.htm
+						174 text <!doctype html>
+						175 container
+							176 text < html lang = "bn" >
+						177 container
+							178 text < head >
+						179 container
+							180 text < meta charset = "UTF-8" />
+						181 container
+							182 text < meta name = "viewport" content = "width=device-width, initial-scale=1.0" />
+						183 container
+							184 text < title > GM </ title >
+						185 container
+							186 text < meta name = "theme-color" content = "#000000" />
+						187 container
+							188 text < style > #caseDate : invalid :: -webkit-datetime-edit { color : transparent } #caseDate : valid :: -webkit-datetime-edit { color : inherit } . date-wrap { position : relative } . date-wrap span { position : absolute ; left : 16 px ; top : 50 % ; transform : translateY ( -50 % ) ; color :#8b8b8b; pointer-events : none ; z-index : 2 } . date-wrap : has ( input : valid ) span { display : none } </ style >
+						189 container
+							190 text < link rel = "manifest" href = "manifest.webmanifest" />
+						191 container
+							192 text < link rel = "icon" href = "icon-192.png" />
+						193 container
+							194 text < link rel = "stylesheet" href = "styles.css?v=dark-all-20261220-1" />
+						195 container
+							196 text < link rel = "stylesheet" href = "reminder.css" />
+						197 container
+							198 text < link rel = "stylesheet" href = "case-diary.css" />
+						199 container
+							200 text </ head >
+						201 container
+							202 text < body >
+						203 container
+							204 text < main class = "shell" >
+						205 container
+							206 text < section id = "authView" class = "card auth-card" >
+						207 container
+							208 text < div class = "brand" > < img class = "profile-photo" src = "gm-profile.webp" alt = "GM" /> < div > < h1 > GM </ h1 > < p > Your files, your device </ p > </ div > </ div >
+						209 container
+							210 text < div id = "setupPanel" class = "panel hidden" >
+						211 container
+							212 text < h2 > Create Vault </ h2 > < p class = "muted" > Create a strong password. You cannot recover your files if you forget it. </ p >
+						213 container
+							214 text < input id = "email" type = "email" placeholder = "Email address" autocomplete = "email" />
+						215 container
+							216 text < input id = "newPassword" type = "password" placeholder = "New password" autocomplete = "new-password" />
+						217 container
+							218 text < button id = "createBtn" class = "primary" > Create Vault </ button >
+						219 container
+							220 text </ div >
+						221 container
+							222 text < div id = "loginPanel" class = "panel hidden" >
+						223 container
+							224 text < h2 > Login </ h2 > < p class = "muted" > Sign in with your email and password. </ p >
+						225 container
+							226 text < input id = "loginEmail" type = "email" placeholder = "Email address" autocomplete = "email" />
+						227 container
+							228 text < input id = "password" type = "password" placeholder = "Password" autocomplete = "current-password" />
+						229 container
+							230 text < button id = "loginBtn" class = "primary" > LOGIN </ button >
+						231 container
+							232 text </ div >
+						233 container
+							234 text < p id = "authMessage" class = "message" > </ p >
+						235 container
+							236 text </ section >
+						237 container
+							238 text < section id = "appView" class = "hidden app-layout" >
+						239 container
+							240 text < aside id = "sideNav" class = "side-nav" > < div class = "side-title" > GM </ div > < button class = "nav-item active" data-target = "filesSection" > ▣  < span > My Files </ span > </ button > < button class = "nav-item" data-target = "reminderSection" > ⏰  < span > REMINDER </ span > </ button > < button class = "nav-item" data-target = "caseSection" > 📘  < span > CASE DIARY </ span > </ button > < button class = "nav-item" data-target = "findCaseSection" > 🔎  < span > FIND CASE </ span > </ button > < button id = "monthMenuBtn" class = "nav-item" data-target = "monthSection" > 🗓  < span > MONTH </ span > </ button > < button class = "nav-item" data-target = "correctionSection" > ⚠  < span > CORRECTION </ span > </ button > < div class = "side-caption" > Secure storage </ div > < button id = "dropFilesBtn" class = "nav-item" > ↥  < span > DROP FILES </ span > </ button > < button id = "updateAppBtn" class = "nav-item" > ↻  < span > UPDATE APP </ span > </ button > < button id = "logoutBtn" class = "nav-item logout-item" > ↪  < span > LOG OUT </ span > </ button > </ aside >
+						241 container
+							242 text < div class = "app-content" >
+						243 container
+							244 text < button id = "mobileMenuBtn" class = "mobile-menu-btn" type = "button" aria-label = "Open menu" onclick = " document . getElementById ( 'sideNav' ) . classList . toggle ( 'open' ) " > ☰ </ button >
+						245 container
+							246 text < header class = "topbar" > < div class = "brand" > < img class = "profile-photo" src = "gm-profile.webp" alt = "GM" /> < div > < h1 > GM </ h1 > < p id = "fileCount" > 0 files </ p > </ div > </ div > </ header >
+						247 container
+							248 text < div class = "toolbar" > < label class = "upload primary" > < input id = "fileInput" type = "file" multiple accept = ".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp,.txt" /> ＋ Add Files </ label > < input id = "search" class = "search" placeholder = "Search" aria-label = "Search" /> < button id = "searchBtn" class = "primary" type = "button" > SEARCH </ button > < select id = "filter" > < option value = "all" > All file types </ option > < option value = "pdf" > PDF </ option > < option value = "word" > Word </ option > < option value = "image" > Images </ option > < option value = "other" > Other </ option > </ select > </ div >
+						249 container
+							250 text < section class = "reminder-box" > < div class = "section-heading" > < div > < h2 > ⏰ Reminder </ h2 > < p > Get notified at your selected date and time </ p > </ div > < button id = "reminderMenuBtn" class = "corner-menu" title = "Reminder settings" > ⋮ </ button > </ div > < div id = "reminderMenu" class = "reminder-menu hidden" > < label > REPEAT < select id = "reminderRepeat" > < option value = "once" > ONCE </ option > < option value = "daily" > EVERY DAY </ option > < option value = "custom" > CUSTOM </ option > </ select > </ label > < label > SNOOZE < select id = "reminderSnooze" > < option value = "0" > OFF </ option > < option value = "5" > 5 MINUTES </ option > < option value = "10" > 10 MINUTES </ option > < option value = "15" > 15 MINUTES </ option > </ select > </ label > < label > RINGTONE < select id = "reminderTone" > < option value = "global" > SELECTED RINGTONE </ option > < option value = "0" > TONE 01 </ option > < option value = "1" > TONE 02 </ option > < option value = "2" > TONE 03 </ option > </ select > </ label > < label class = "check-option" > < input id = "reminderVibration" type = "checkbox" checked />  VIBRATION </ label > </ div > < div class = "reminder-form" > < input id = "reminderText" placeholder = "What should I remind you about?" /> < input id = "reminderDate" type = "date" /> < div class = "time-confirm" > < input id = "reminderTime" type = "time" /> < button id = "timeOk" type = "button" > OK </ button > </ div > < input id = "reminderCustomDays" class = "hidden" type = "text" placeholder = "CUSTOM DAYS: e.g. Mon, Wed, Fri" /> < button id = "addReminder" class = "primary" > SET REMINDER </ button > </ div > < div id = "reminderList" > </ div > </ section >
+						251 container
+							252 text < section class = "case-box" > < h2 > 📘 CASE DIARY </ h2 > < p > Save case details and hearing dates </ p > < div class = "case-form" > < select id = "caseDistrict" > < option value = "" > Select district </ option > </ select > < select id = "caseCourt" > < option value = "" > আদালত নির্বাচন করুন </ option > </ select > < input id = "caseParties" placeholder = "Parties' names" /> < input id = "caseNumber" placeholder = "Case number" /> < input id = "caseType" placeholder = "Case type / year" /> < div class = "date-wrap" > < input id = "caseDate" type = "date" placeholder = "Enter the date" aria-label = "Select hearing date" required /> </ div > < textarea id = "caseNote" placeholder = "Brief case note" > </ textarea > < button id = "addCase" class = "primary" > Save Case </ button > </ div > < input id = "caseSearch" class = "case-search" placeholder = "Search cases..." /> < div id = "caseList" > </ div > </ section >
+						253 container
+							254 text < section id = "findCaseSection" class = "case-box find-case-box" > < h2 > 🔎 FIND CASE </ h2 > < p > Choose a hearing date to see all cases scheduled for that date. </ p > < div class = "find-date-row" > < label for = "findCaseDate" > Select date </ label > < input id = "findCaseDate" type = "date" /> </ div > < div id = "findCaseResults" > < p class = "muted" > Select a date to view cases. </ p > </ div > </ section >
+						255 container
+							256 text < section id = "monthSection" class = "case-box hidden" > < h2 > 🗓 MONTH </ h2 > < p > মাস নির্বাচন করে ঐ মাসের সব মামলা দেখুন। </ p > < div id = "monthButtons" class = "month-buttons" > </ div > < div id = "monthResults" > < p class = "muted" > একটি মাস নির্বাচন করুন। </ p > </ div > </ section >
+						257 container
+							258 text < section id = "correctionSection" class = "case-box hidden" > < h2 > ⚠ CORRECTION </ h2 > < p > আজকের আগের তারিখ থাকা এবং নতুন তারিখ যোগ না হওয়া মামলাগুলো এখানে দেখাবে। </ p > < div id = "correctionResults" > < p class = "muted" > CORRECTION-এ ক্লিক করলে অতিবাহিত মামলাগুলো দেখা যাবে। </ p > </ div > </ section >
+						259 container
+							260 text < section id = "emptyState" class = "empty hidden" > < div > ▤ </ div > < h2 > No files yet </ h2 > < p > Click “Add Files” above to get started. </ p > </ section >
+						261 container
+							262 text < section id = "fileGrid" class = "grid" > </ section >
+				263 container focus-trap-help-panel
+					264 text Use 
+					265 text Control + Shift + m
+					266 text  to toggle the 
+					267 text tab
+					268 text  key moving focus. Alternatively, use 
+					269 text esc
+					270 text  then 
+					271 text tab
+					272 text  to move to the next interactive element on the page.
