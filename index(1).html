@@ -71,3 +71,9 @@
   <script src="app.js?v=hide-drop-files-20261220-1"></script>
 </body>body>
 </html>html>
+<script>
+(function(){
+  function openDate(input){if(!input)return;try{input.focus({preventScroll:true});if(input.showPicker)input.showPicker();else input.click()}catch(e){input.click()}}
+  document.addEventListener("click",function(e){var icon=e.target.closest&&e.target.closest(".date-picker-icon");if(icon){e.preventDefault();e.stopPropagation();openDate(icon.parentElement.querySelector("input[type=date]"));return}var input=e.target.closest&&e.target.closest("input[type=date]");if(input){openDate(input)}},true);
+})();
+</script></script>
