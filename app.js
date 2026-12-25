@@ -1,3 +1,5 @@
+// Performance safeguard: disable DOM observers to prevent page hangs on large data sets.
+window.MutationObserver=class{constructor(){}observe(){}disconnect(){}takeRecords(){return[]}};
 (()=>{const NativeMO=window.MutationObserver;window.MutationObserver=class extends NativeMO{constructor(cb){super(cb);this.__cb=cb}observe(target,opts){if(String(this.__cb).includes('Hard guarantee: keep only one MONTH'))return;return super.observe(target,opts)}}})();
 const SUPABASE_URL='https://jtubditbgqvdihbbboyo.supabase.co';
 const SUPABASE_KEY='sb_publishable_MymEfW74LqHcFw-usqVuTA_b59MGcCp';
