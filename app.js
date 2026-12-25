@@ -656,3 +656,11 @@ let sb=document.getElementById('addCase');if(sb){let os=sb.onclick;sb.onclick=as
 
 // Remove any duplicate MONTH action rows, regardless of their class names.
 (()=>{const clean=()=>document.querySelectorAll('#monthResults .find-case-item').forEach(card=>{const buttons=[...card.querySelectorAll('button')];const edits=buttons.filter(b=>b.textContent.trim()==='EDIT');const dels=buttons.filter(b=>b.textContent.trim()==='DELETE');const rows=[...new Set([...edits.slice(1),...dels.slice(1)].map(b=>b.parentElement).filter(r=>r&&r!==card))];rows.forEach(r=>r.remove())});clean();setInterval(clean,500)})();
+
+
+/* Prevent the older duplicate MONTH action row from displaying. */
+(()=>{const s=document.createElement('style');s.textContent='.month-case-actions{display:none!important}';document.head.append(s)})();
+
+
+/* Hide legacy duplicate MONTH action row; keep one functional row. */
+(()=>{const s=document.createElement('style');s.textContent='.month-case-actions{display:none!important}';document.head.append(s)})();
