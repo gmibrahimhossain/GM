@@ -652,3 +652,7 @@ let sb=document.getElementById('addCase');if(sb){let os=sb.onclick;sb.onclick=as
 
 // Ensure only one MONTH action row per case.
 (()=>{const clean=()=>document.querySelectorAll('#monthResults .find-case-item').forEach(card=>{const rows=card.querySelectorAll('.month-actions,.month-case-actions');rows.forEach((r,i)=>{if(i>0)r.remove()})});setInterval(clean,300);clean()})();
+
+
+// Remove any duplicate MONTH action rows, regardless of their class names.
+(()=>{const clean=()=>document.querySelectorAll('#monthResults .find-case-item').forEach(card=>{const buttons=[...card.querySelectorAll('button')];const edits=buttons.filter(b=>b.textContent.trim()==='EDIT');const dels=buttons.filter(b=>b.textContent.trim()==='DELETE');const rows=[...new Set([...edits.slice(1),...dels.slice(1)].map(b=>b.parentElement).filter(r=>r&&r!==card))];rows.forEach(r=>r.remove())});clean();setInterval(clean,500)})();
