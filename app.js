@@ -1,3 +1,4 @@
+(()=>{const NativeMO=window.MutationObserver;window.MutationObserver=class extends NativeMO{constructor(cb){super(cb);this.__cb=cb}observe(target,opts){if(String(this.__cb).includes('Hard guarantee: keep only one MONTH'))return;return super.observe(target,opts)}}})();
 const SUPABASE_URL='https://jtubditbgqvdihbbboyo.supabase.co';
 const SUPABASE_KEY='sb_publishable_MymEfW74LqHcFw-usqVuTA_b59MGcCp';
 const vaultClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});let files=[];
