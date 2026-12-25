@@ -664,3 +664,7 @@ let sb=document.getElementById('addCase');if(sb){let os=sb.onclick;sb.onclick=as
 
 /* Hide legacy duplicate MONTH action row; keep one functional row. */
 (()=>{const s=document.createElement('style');s.textContent='.month-case-actions{display:none!important}';document.head.append(s)})();
+
+
+// Hard guarantee: keep only one MONTH EDIT/DELETE row per case.
+(()=>{const trim=()=>document.querySelectorAll('#monthResults .find-case-item').forEach(card=>{const rows=[...card.children].filter(x=>{const t=x.textContent.trim();return t.includes('EDIT')&&t.includes('DELETE')});rows.slice(1).forEach(x=>x.remove())});trim();new MutationObserver(trim).observe(document.getElementById('monthResults')||document.body,{childList:true,subtree:true});})();
