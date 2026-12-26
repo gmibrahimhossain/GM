@@ -159,5 +159,4 @@ if($('monthMenuBtn')&&$('monthButtons')){
 // Prevent heavy file DOM rendering during startup on mobile.
 (()=>{const fullRender=render;render=function(){if(document.body.dataset.filesOpened!=='1')return;return fullRender()}})();
 
-// Close the legacy partial MONTH wrapper so the app script parses correctly.
-})()
+// Close the legacy partial MONTH wrapper so the app script parses correct
