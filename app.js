@@ -148,3 +148,4 @@ if($('monthMenuBtn')&&$('monthButtons')){
 (()=>{const originalRender=render;render=function(){if(document.body.dataset.filesOpened!=='1'){if($('fileGrid'))$('fileGrid').innerHTML='';if($('emptyState'))$('emptyState').classList.add('hidden');return}return originalRender()};const myFiles=[...document.querySelectorAll('.nav-item,button')].find(x=>x.textContent.includes('My Files'));if(myFiles)myFiles.addEventListener('click',()=>{document.body.dataset.filesOpened='1';render()})}
 )())()
 )()
+)()
