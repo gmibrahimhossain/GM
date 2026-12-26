@@ -155,3 +155,6 @@ if($('monthMenuBtn')&&$('monthButtons')){
 
 // Mobile startup performance: do not render the full file grid until My Files is opened.
 (()=>{const originalLoadFiles=loadFiles;loadFiles=async function(){let r=await vaultClient.from('files').select('*').order('created_at',{ascending:false});if(r.error)return message(r.error.message);files=r.data||[];if(document.body.dataset.filesOpened==='1')render()};const myFiles=[...document.querySelectorAll('.nav-item,button')].find(x=>x.textContent.includes('My Files'));if(myFiles)myFiles.addEventListener('click',()=>{document.body.dataset.filesOpened='1';render()})})();
+
+// Prevent heavy file DOM rendering during startup on mobile.
+(()=>{const fullRender=render;render=function(){if(document.body.dataset.filesOpened!=='1')return;return fullRender()}})();
