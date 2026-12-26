@@ -146,3 +146,9 @@ if($('monthMenuBtn')&&$('monthButtons')){
 
 // Mobile startup guard: keep the large file grid empty until My Files is opened.
 (()=>{const originalRender=render;render=function(){if(document.body.dataset.filesOpened!=='1'){if($('fileGrid'))$('fileGrid').innerHTML='';if($('emptyState'))$('emptyState').classList.add('hidden');return}return originalRender()};const myFiles=[...document.querySelectorAll('.nav-item,button')].find(x=>x.textContent.includes('My Files'));if(myFiles)myFiles.addEventListener('click',()=>{document.body.dataset.filesOpened='1';render()})})()
+
+/* MONTH colors only */
+(()=>{const s=document.createElement("style");s.textContent="#monthSection,#monthResults{background:#000!important;color:#fff!important}#monthSection h2,#monthSection p,#monthResults h3,#monthResults .muted{color:#fff!important}#monthButtons .month-button{background:#000!important;color:#fff!important;border-color:#fff!important}";document.head.append(s)})()
+
+/* MONTH colors only */
+(()=>{const s=document.createElement("style");s.textContent="#monthSection,#monthResults{background:#000!important;color:#fff!important}#monthSection h2,#monthSection p,#monthResults h3,#monthResults .muted{color:#fff!important}#monthButtons .month-button{background:#000!important;color:#fff!important;border-color:#fff!important}";document.head.append(s)})()
