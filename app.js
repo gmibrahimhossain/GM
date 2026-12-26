@@ -137,26 +137,12 @@ if($('monthMenuBtn')&&$('monthButtons')){
 }
 
 
-// GM DIARY branding and red case dates
-(()=>{document.title='GM DIARY';document.querySelectorAll('.brand h1,.side-title').forEach(el=>el.textContent='GM DIARY');const style=document.createElement('style');style.textContent='.case-item b,.find-case-item div:nth-of-type(5),.case-detail-row:last-of-type b{color:#ef4444!important}';document.head.append(style);})();
+// MONTH-only actions: keep all other features unchanged.
+(()=>{
+  const patchMonthCases=()=>{const box=document.getElementById('monthResults');if(!box)return;box.querySelectorAll('.find-case-item').forEach((card)=>{if(card.querySelector('.month-case-actions'))return;const number=card.querySelector('.case-number-link');if(!number)return;const index=Array.from(document.querySelectorAll('.find-case-item')).indexOf(card);const actions=document.createElement('div');actions.className='case-actions month-case-actions';actions.innerHTML='<button type="button" data-month-edit="'+index+'">EDIT</button><button type="button" data-month-delete="'+index+'">DELETE</button>';card.append(actions);});};
+  const box=document.getElementById('monthResults');if(!box)return;new MutationObserver(patchMonthCases).observe(box,{childList:true,subtree:true});patchMonthCases();
+  box.addEventListener('click',e=>{const edit=e.target.closest('[data-month-edit]'),del=e.target.closest('[data-month-delete]');if(edit){e.preventDefault();const card=edit.closest('.find-case-item');const n=card?.querySelector('.case-number-link');const i=Array.from(document.querySelectorAll('.case-number-link')).indexOf(n);if(window.editCase)window.editCase(i);const s=document.createElement('div');s.className='month-action-status';s.textContent='EDITED';card?.append(s);}if(del){e.preventDefault();const card=del.closest('.find-case-item');const n=card?.querySelector('.case-number-link');const i=Array.from(document.querySelectorAll('.case-number-link')).indexOf(n);if(!confirm('Do you want to delete this case?'))return;if(Array.isArray(window.cases))window.cases.splice(i,1);else{let data=JSON.parse(localStorage.getItem('case-diary')||'[]');data.splice(i,1);localStorage.setItem('case-diary',JSON.stringify(data));}localStorage.setItem('case-diary',JSON.stringify(window.cases||JSON.parse(localStorage.getItem('case-diary')||'[]')));card?.remove();const s=document.createElement('div');s.className='month-action-status';s.textContent='DELETED';box.prepend(s);}});
+})();
 
-
-// MONTH menu colors
-(()=>{const style=document.createElement('style');style.textContent='#monthSection{background:#000!important;color:#fff!important}#monthSection h2,#monthSection h3,#monthSection p,#monthSection label,#monthResults{color:#fff!important}#monthButtons .month-button{background:#fff!important;color:#000!important}';document.head.append(style);})();
-
-
-// Ensure month names are white on black buttons
-(()=>{const style=document.createElement('style');style.textContent='#monthButtons .month-button{background:#000!important;color:#fff!important;border:1px solid #fff!important}';document.head.append(style);})();
-
-// MONTH actions only
-(()=>{const init=()=>{const box=document
-// MONTH actions only
-(()=>{const init=()=>{const box=document.getElementById('monthResults');if(!box)return;const paint=()=>{box.querySelectorAll('.find-case-item').forEach(card=>{if(card.querySelector('.month-actions'))return;const n=card.querySelector('.case-number-link')?.textContent.trim();const i=cases.findIndex(c=>String(c.number||'').trim()===n);const row=document.createElement('div');row.className='month-actions';row.innerHTML='<button type="button">EDIT</button><button type="button">DELETE</button>';card.append(row);row.children[0].onclick=()=>{if(i>=0&&typeof editCase==='function')editCase(i);const s=document.createElement('strong');s.textContent='EDITED';card.append(s)};row.children[1].onclick=()=>{if(i<0||!confirm('Do you want to delete this case?'))return;cases.splice(i,1);localStorage.setItem('case-diary',JSON.stringify(cases));card.remove();const s=document.createElement('strong');s.textContent='DELETED';box.prepend(s)}})};paint();const mb=document.getElementById('monthButtons');if(mb)mb.addEventListener('click',()=>setTimeout(paint,0))};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
-
-// Mobile startup performance: do not render the full file grid until My Files is opened.
-(()=>{const originalLoadFiles=loadFiles;loadFiles=async function(){let r=await vaultClient.from('files').select('*').order('created_at',{ascending:false});if(r.error)return message(r.error.message);files=r.data||[];if(document.body.dataset.filesOpened==='1')render()};const myFiles=[...document.querySelectorAll('.nav-item,button')].find(x=>x.textContent.includes('My Files'));if(myFiles)myFiles.addEventListener('click',()=>{document.body.dataset.filesOpened='1';render()})})();
-
-// Prevent heavy file DOM rendering during startup on mobile.
-(()=>{const fullRender=render;render=function(){if(document.body.dataset.filesOpened!=='1')return;return fullRender()}})();
-
-// Close the legacy partial MONTH wrapper so the app script parses correct
+// Mobile startup guard: keep the large file grid empty until My Files is opened.
+(()=>{const originalRender=render;render=function(){if(document.body.dataset.filesOpened!=='1'){if($('fileGrid'))$('fileGrid').innerHTML='';if($('emptyState'))$('emptyState').classList.add('hidden');return}return originalRender()};const myFiles=[...document.querySelectorAll('.nav-item,button')].find(x=>x.textContent.includes('My Files'));if(myFiles)myFiles.addEventListener('click',()=>{document.body.dataset.filesOpened='1';render()})})();
