@@ -26,3 +26,6 @@ body{background:#050505;color:#f3f4f6}.shell{background:#050505}.card,.sound-box
 #monthSection,#monthResults{background:#000!important;color:#fff!important}
 #monthSection h2,#monthSection p,#monthResults h3,#monthResults .muted{color:#fff!important}
 #monthButtons .month-button{background:#000!important;color:#fff!important;border-color:#fff!important}
+
+/* MONTH button text override */
+#monthSection .month-buttons button,#monthSection button.month-button{background:#000!important;color:#fff!important;border:1px solid #fff!important}
