@@ -16,3 +16,13 @@ body{background:#050505;color:#f3f4f6}.shell{background:#050505}.card,.sound-box
 .date-picker-icon{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:5;width:38px;height:38px;padding:0;border:0;border-radius:8px;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .date-picker-icon:hover,.date-picker-icon:focus{background:rgba(37,99,235,.35);outline:2px solid #2563eb}
 .date-picker-host input[type="date"]{padding-right:52px!important}
+
+/* MONTH colors only */
+#monthSection,#monthResults{background:#000!important;color:#fff!important}
+#monthSection h2,#monthSection p,#monthResults h3,#monthResults .muted{color:#fff!important}
+#monthButtons .month-button{background:#000!important;color:#fff!important;border-color:#fff!important}
+
+/* MONTH colors only */
+#monthSection,#monthResults{background:#000!important;color:#fff!important}
+#monthSection h2,#monthSection p,#monthResults h3,#monthResults .muted{color:#fff!important}
+#monthButtons .month-button{background:#000!important;color:#fff!important;border-color:#fff!important}
